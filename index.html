@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Professional Passport Photo Creator - Create passport & visa photos online" />
+    <title>ProPassport | Professional Photo Creator</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- Premium Header -->
+      <header class="app-header">
+        <div class="logo">
+          <div class="logo-icon">📸</div>
+        </div>
+        <h1>ProPassport</h1>
+        <p class="subtitle">Professional Passport & Visa Photo Creator</p>
+        <span class="badge">✨ Trusted by 50,000+ professionals</span>
+      </header>
+
+      <div class="main-content">
+        <!-- Upload Section -->
+        <div class="upload-section" id="uploadSection">
+          <div class="upload-box" id="uploadBox">
+            <div class="upload-icon-wrapper">📁</div>
+            <h3>Upload Your Photo</h3>
+            <p>Drag & drop or click to browse</p>
+            <p class="upload-hint">
+              <span>🖼️ JPG, PNG, WebP</span>
+              <span>📏 Max 20MB</span>
+              <span>🔒 Private & Secure</span>
+            </p>
+            <input type="file" id="imageInput" accept="image/*" />
+          </div>
+        </div>
+
+        <!-- Editor Section -->
+        <div class="editor-section" id="editorSection" style="display: none;">
+          <!-- Step Indicator -->
+          <div class="step-indicator">
+            <div class="step completed">
+              <span class="step-number">✓</span> Upload
+            </div>
+            <div class="step active">
+              <span class="step-number">2</span> Edit & Adjust
+            </div>
+            <div class="step">
+              <span class="step-number">3</span> Download
+            </div>
+          </div>
+
+          <div class="editor-layout">
+            <!-- Premium Sidebar -->
+            <div class="sidebar">
+              <div class="tool-group">
+                <h3><span class="icon">📐</span> Photo Size</h3>
+                <select id="sizeSelect">
+                  <option value="india">🇮🇳 India (35×45mm)</option>
+                  <option value="us">🇺🇸 US Passport (2×2″)</option>
+                  <option value="uk">🇬🇧 UK Passport (35×45mm)</option>
+                  <option value="schengen">🇪🇺 Schengen Visa (35×45mm)</option>
+                  <option value="china">🇨🇳 China Visa (33×48mm)</option>
+                  <option value="canada">🇨🇦 Canada (2×2.4″)</option>
+                  <option value="australia">🇦🇺 Australia (35×45mm)</option>
+                  <option value="japan">🇯🇵 Japan (35×45mm)</option>
+                </select>
+              </div>
+
+              <div class="tool-group">
+                <h3><span class="icon">🎨</span> Adjustments</h3>
+                <label>Brightness</label>
+                <input type="range" id="brightness" min="-50" max="50" value="0" />
+                <label>Contrast</label>
+                <input type="range" id="contrast" min="-50" max="50" value="0" />
+                <label>Saturation</label>
+                <input type="range" id="saturation" min="-50" max="50" value="0" />
+                <button class="btn btn-ghost" id="resetAdjustmentsBtn" style="width: 100%; margin-top: 8px; font-size: 0.85rem;">
+                  ↺ Reset Adjustments
+                </button>
+              </div>
+
+              <div class="tool-group">
+                <h3><span class="icon">🖼️</span> Background</h3>
+                <div class="bg-options">
+                  <button class="bg-btn active" data-bg="#FFFFFF" style="background: #FFFFFF;" title="White"></button>
+                  <button class="bg-btn" data-bg="#87CEEB" style="background: #87CEEB;" title="Light Blue"></button>
+                  <button class="bg-btn" data-bg="#D3D3D3" style="background: #D3D3D3;" title="Light Gray"></button>
+                  <button class="bg-btn" data-bg="#FFE4E1" style="background: #FFE4E1;" title="Misty Rose"></button>
+                </div>
+              </div>
+
+              <div class="tool-group">
+                <h3><span class="icon">👤</span> Face Guide</h3>
+                <label style="display: flex; align-items: center; cursor: pointer;">
+                  <input type="checkbox" id="showGuide" checked style="margin-right: 8px;" />
+                  Show positioning guide
+                </label>
+                <button class="btn btn-ghost" id="undoBtn" style="width: 100%; margin-top: 12px; font-size: 0.85rem;">
+                  ↩️ Undo Last Action
+                </button>
+              </div>
+
+              <div class="tool-group">
+                <h3><span class="icon">⌨️</span> Shortcuts</h3>
+                <div style="font-size: 0.8rem; color: #636e72;">
+                  <p><kbd>Ctrl+S</kbd> Download photo</p>
+                  <p><kbd>Ctrl+P</kbd> Download sheet</p>
+                  <p><kbd>Ctrl+Z</kbd> Undo</p>
+                  <p><kbd>↑↓</kbd> Brightness</p>
+                  <p><kbd>←→</kbd> Contrast</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Canvas Area -->
+            <div class="canvas-area">
+              <div class="canvas-wrapper">
+                <canvas id="photoCanvas"></canvas>
+                <div class="zoom-controls">
+                  <button class="zoom-btn" id="zoomIn" title="Zoom In">+</button>
+                  <span id="zoomLevel">100%</span>
+                  <button class="zoom-btn" id="zoomOut" title="Zoom Out">−</button>
+                </div>
+              </div>
+
+              <div class="action-buttons">
+                <button class="btn btn-primary" id="downloadBtn">
+                  📥 Download PNG
+                </button>
+                <button class="btn btn-gradient" id="printSheetBtn">
+                  🖨️ Download Print Sheet
+                </button>
+                <button class="btn btn-outline" id="downloadJpgBtn">
+                  🖼️ Download JPG
+                </button>
+                <button class="btn btn-ghost" id="resetBtn">
+                  🔄 Start Over
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Print Sheet Preview -->
+          <div class="preview-section">
+            <h3>📋 Print Sheet Preview (4×6″ - 8 Photos)</h3>
+            <canvas id="sheetCanvas"></canvas>
+            <p class="preview-note">
+              <span>💡</span> Take this to any photo studio or print shop for professional prints
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Keyboard Shortcuts Hint -->
+    <div class="shortcuts-info" title="Keyboard shortcuts available">
+      <span>⌨️</span> Press <kbd>Ctrl+S</kbd> to download
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
